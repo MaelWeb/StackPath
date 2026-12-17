@@ -240,6 +240,11 @@ function reduceDraft(draft: Draft, event: Update): Draft {
     title: 'Function Calling 工具调用',
     minutes: 22,
     intro: '用户追问“核对到哪一步了”，如何让助手引用工单现状，而不是根据上一封回信猜进度？',
+    video: {
+      youtubeId: 'h8gMhXYAv1k',
+      title: 'What is Tool Calling? Connecting LLMs to Your Data',
+      durationSeconds: 297,
+    },
     sections: [
       {
         title: '模型提出调用，应用执行查询',
@@ -287,6 +292,11 @@ function runTool(call: Call, allowed: ReadonlyMap<string, string>) {
     title: '从关键词基线理解 RAG',
     minutes: 16,
     intro: '重复扣款的处理规则刚刚更新，怎样让助手今天就按新条款起草回信？',
+    video: {
+      youtubeId: 'T-D1OfcDW1M',
+      title: 'What is Retrieval-Augmented Generation (RAG)?',
+      durationSeconds: 396,
+    },
     sections: [
       {
         title: '先查资料，再组织语言',
