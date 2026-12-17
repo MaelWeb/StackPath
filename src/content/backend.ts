@@ -6,6 +6,11 @@ export const backend: Lesson[] = [
     title: 'Node.js 运行时与事件循环',
     minutes: 15,
     intro: '智能邮件工单助手正在整理一批模拟邮件，为什么连只返回一个数字的未读计数接口也变慢了？',
+    video: {
+      youtubeId: '8aGhZQkoFbQ',
+      title: 'What the heck is the event loop anyway?',
+      durationSeconds: 1613,
+    },
     sections: [
       {
         title: '一次长任务，影响多个请求',
@@ -460,6 +465,11 @@ RETURNING message_id;`,
     title: 'Redis 缓存策略',
     minutes: 17,
     intro: '每次切换工单都要重新统计团队待处理数，能否让侧栏更快，又让客服知道数字何时可能过期？',
+    video: {
+      youtubeId: 'dGAgxozNWFE',
+      title: 'Cache Systems Every Developer Should Know',
+      durationSeconds: 348,
+    },
     sections: [
       {
         title: '先约定能容忍多旧的数据',

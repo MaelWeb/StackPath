@@ -187,6 +187,11 @@ RETURNING r.run_id, r.approved_version;`,
     title: '用 MCP 接入工单工具',
     minutes: 18,
     intro: '网页助手和桌面助手都要查工单，怎样让它们共用工具定义，又不把业务判断交给协议？',
+    video: {
+      youtubeId: 'yjBUnbRgiNs',
+      title: 'MCP终极指南 - 从原理到实战，带你深入掌握MCP（基础篇）',
+      durationSeconds: 1626,
+    },
     sections: [
       {
         title: '分清模型、宿主和工具服务',
@@ -407,6 +412,11 @@ console.log(costPerPass(100, 90, 80))`,
     title: '灰度发布与降级',
     minutes: 19,
     intro: '新版提示词只给一成工单试用，为什么同一封邮件点两次重试却看到了两套回复逻辑？',
+    video: {
+      youtubeId: 'AWVTKBUnoIg',
+      title: 'Top 5 Most-Used Deployment Strategies',
+      durationSeconds: 600,
+    },
     sections: [
       {
         title: '让同一任务稳定分组',
