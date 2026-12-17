@@ -20,6 +20,7 @@ import { lessons, stages } from './content/course'
 import { dayKey, toggleItem, useStudy } from './study'
 import { BookmarkButton } from './Home'
 import { Lab } from './Labs'
+import { LessonVideo } from './LessonVideo'
 
 export function Quiz({ lesson }: { lesson: Lesson }) {
   const { setData } = useStudy()
@@ -156,6 +157,7 @@ export function Reader({ lesson }: { lesson: Lesson }) {
             <Lightbulb size={21} />
             {lesson.intro}
           </div>
+          {lesson.video && <LessonVideo video={lesson.video} title={lesson.title} />}
           {lesson.sections.map((s) => (
             <section key={s.title}>
               <h2>{s.title}</h2>

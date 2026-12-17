@@ -800,6 +800,27 @@ nav a[aria-current]:after {
   margin-top: 3px;
   flex: none;
 }
+.lesson-video {
+  margin: 22px 0 0;
+}
+.lesson-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 13px;
+}
+.lesson-video figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.lesson-video .transcript {
+  white-space: pre-line;
+}
 .code-box {
   color: #e4f6f0;
   background: #162e32;
