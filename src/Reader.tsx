@@ -157,7 +157,7 @@ export function Reader({ lesson }: { lesson: Lesson }) {
             <Lightbulb size={21} />
             {lesson.intro}
           </div>
-          {lesson.video && <LessonVideo video={lesson.video} title={lesson.title} />}
+          {lesson.video && <LessonVideo video={lesson.video} />}
           {lesson.sections.map((s) => (
             <section key={s.title}>
               <h2>{s.title}</h2>

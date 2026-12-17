@@ -1,25 +1,12 @@
 /**
- * @description 课节视频的字幕轨道，对应一个 WebVTT 文件。
- * 字幕文件与站点不同源时，浏览器要求其返回 CORS 头且 video 设置 crossorigin，
- * 否则字幕会被静默丢弃，因此优先把 .vtt 与站点同源部署。
- */
-export interface VideoCaption {
-  /** BCP 47 语言标签，如 `zh-CN`。 */
-  lang: string
-  /** 在播放器字幕菜单中显示的名称。 */
-  label: string
-  src: string
-}
-
-/**
- * @description 课节的可选讲解视频。地址与托管服务无关，只要求是 https 链接。
+ * @description 课节的可选讲解视频，以 YouTube 隐私增强模式嵌入；字幕由 YouTube 提供。
  */
 export interface Video {
-  src: string
-  poster?: string
+  /** YouTube 视频 ID：11 位 `[A-Za-z0-9_-]` 字符，即 `watch?v=` 后的部分。 */
+  youtubeId: string
+  /** 作为 iframe 的 title，供屏幕阅读器识别嵌入内容。 */
+  title: string
   durationSeconds?: number
-  /** 无障碍要求：设置视频时至少提供一条字幕。 */
-  captions: VideoCaption[]
   transcript?: string
 }
 

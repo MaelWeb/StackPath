@@ -803,20 +803,30 @@ nav a[aria-current]:after {
 .lesson-video {
   margin: 22px 0 0;
 }
-.lesson-video video {
-  display: block;
-  width: 100%;
+.video-frame {
   aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 13px;
+  overflow: hidden;
+}
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 .lesson-video figcaption {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   margin-top: 8px;
   font-size: 14px;
+  line-height: 1.7;
   color: var(--muted-foreground);
+}
+.lesson-video figcaption svg {
+  flex: none;
+  margin-top: 4px;
 }
 .lesson-video .transcript {
   white-space: pre-line;

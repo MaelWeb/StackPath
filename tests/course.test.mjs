@@ -7,28 +7,22 @@ import { agent } from '../src/content/agent.ts'
 const lessons = [...backend, ...model, ...agent]
 
 function checkVideo(video, id) {
-  assert.equal(new URL(video.src).protocol, 'https:', `${id} 视频必须使用 https`)
-  if (video.poster) assert.equal(new URL(video.poster).protocol, 'https:', `${id} 封面必须使用 https`)
-  assert.ok(Array.isArray(video.captions) && video.captions.length > 0, `${id} 视频缺少字幕`)
-  for (const caption of video.captions) {
-    assert.ok(
-      [caption.lang, caption.label, caption.src].every((text) => text?.trim()),
-      `${id} 字幕需填写 lang、label、src`,
-    )
-  }
+  assert.match(video.youtubeId ?? '', /^[A-Za-z0-9_-]{11}$/, `${id} youtubeId 须为 11 位视频 ID`)
+  assert.ok(video.title?.trim(), `${id} 视频缺少标题`)
   if (video.durationSeconds !== undefined) assert.ok(video.durationSeconds > 0, id)
 }
 
-test('课节视频使用 https 并附带字幕', () => {
+test('课节视频使用合法的 YouTube ID 并带有标题', () => {
   for (const lesson of lessons) if (lesson.video) checkVideo(lesson.video, lesson.id)
 })
 
-test('视频校验能拦截缺字幕和非 https 地址', () => {
-  const captions = [{ lang: 'zh-CN', label: '中文', src: '/captions/demo.vtt' }]
-  checkVideo({ src: 'https://example.com/demo.mp4', captions }, 'ok')
-  assert.throws(() => checkVideo({ src: 'http://example.com/demo.mp4', captions }, 'http'))
-  assert.throws(() => checkVideo({ src: 'https://example.com/demo.mp4', captions: [] }, 'empty'))
-  assert.throws(() => checkVideo({ src: 'https://example.com/demo.mp4' }, 'missing'))
+test('视频校验能拦截非法 ID 和空标题', () => {
+  checkVideo({ youtubeId: 'aB3_-xYz09Q', title: '事件循环讲解' }, 'ok')
+  for (const youtubeId of ['aB3_-xYz09', 'aB3_-xYz09QQ', 'aB3 -xYz09Q', 'aB3_-xYz0?Q', undefined]) {
+    assert.throws(() => checkVideo({ youtubeId, title: '事件循环讲解' }, 'id'), String(youtubeId))
+  }
+  assert.throws(() => checkVideo({ youtubeId: 'aB3_-xYz09Q', title: '  ' }, 'blank'))
+  assert.throws(() => checkVideo({ youtubeId: 'aB3_-xYz09Q' }, 'missing'))
 })
 
 test('课程路由和本地进度使用固定、不重复的课节编号', () => {
