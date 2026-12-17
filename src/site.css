@@ -815,6 +815,37 @@ nav a[aria-current]:after {
   height: 100%;
   border: 0;
 }
+.video-fallback {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--warm);
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 16px 20px;
+  line-height: 1.75;
+}
+.video-fallback > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--amber);
+}
+.video-fallback strong {
+  color: var(--foreground);
+}
+.video-fallback p {
+  margin: 2px 0 10px;
+  font-size: 0.94em;
+}
+.video-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.video-fallback .deep-link {
+  margin-top: 0;
+}
 .lesson-video figcaption {
   display: flex;
   align-items: flex-start;
