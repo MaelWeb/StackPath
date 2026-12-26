@@ -8,7 +8,8 @@
 
 ## 实验与配套工程
 
-- `#/labs` 提供 12 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
+- `#/labs` 提供 17 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
+- `#/labs/review` 提供并发代码评审和六步 AI 辅助开发训练。每一步可记录独立判断与复验结果。
 - `#/project` 提供阶段 01 的 ZIP 和自测结果导入。使用 Node.js 24.2+，详见[邮件导入与代码评审练习](workshop/README.md)。阶段 01 无需安装依赖。
 - `#/project/02/kit` 提供[阶段 02 工单工程](workshop/tickets/README.md)。下载并完整解压后，在 tickets 目录运行 `npm ci`、`npm start`、`npm test`。首次安装需要联网，工程使用本机临时 PostgreSQL 17。可在 `#/labs/db-3` 先模拟事务回滚。
 - `#/project/03/kit` 提供[阶段 03 流式草稿工程](workshop/drafts/README.md)。在解压根目录运行 `node drafts/server.mjs` 演示，另开终端执行 `node drafts/check.mjs`。可在 `#/labs/llm-5` 验证手动接管。

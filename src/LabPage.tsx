@@ -1,8 +1,10 @@
+import { PairTraining } from './PairTraining'
 import { useState } from 'react'
 import { ArrowRight, Download, FlaskConical } from 'lucide-react'
 import { Textarea } from '@/components/ui/textarea'
 import { findLesson } from './content/course'
 import { retrieve } from './retrieval'
+import { ExtraLab } from './ExtraLabs'
 import { Lab } from './Labs'
 import { useStudy } from './study'
 
@@ -18,6 +20,11 @@ const experiments = [
   ['agent-1', 'Agent 执行预算', '如果最多只能执行两轮，系统能安全生成草稿吗？'],
   ['ship-4', '灰度与降级', '正确率 90% 但出现一次错误承诺，应该继续灰度吗？'],
   ['ship-1', '回归评测', '新旧模型命中率相同，哪些用户仍可能受到影响？'],
+  ['node-2', '吞吐与排队', '上游只有 4 条通道，把客户端并发调到 12 会怎样？'],
+  ['node-5', 'SSE 断线重连', '不带事件编号重连，拼接得到的回复会完整吗？'],
+  ['llm-2', '提示词对照', '只补充指令，不能访问订单记录，模型应该输出什么？'],
+  ['rag-2', '切片与重叠', '条款在切片边界断开，怎样让检索重新命中？'],
+  ['ship-3', '模型成本', '输入缩短一半，月度费用也会减半吗？'],
   ['review', 'AI 代码评审', '两次请求都先查再写，同一封邮件最后会创建几张工单？'],
 ]
 
@@ -183,6 +190,21 @@ export function LabPage({ id }: { id: string }) {
         先预测，改一个参数，再解释变化。所有演示都使用本地模拟数据，记录保存在当前浏览器。
       </p>
       <div className="experiment-grid">
+        <label className="mobile-labs">
+          切换实验
+          <select
+            value={active}
+            onChange={(e) => {
+              location.hash = '/labs/' + e.target.value
+            }}
+          >
+            {experiments.map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
         <aside className="panel experiment-list" aria-label="实验目录">
           {experiments.map(([key, name], i) => (
             <a key={key} aria-current={active === key ? 'page' : undefined} href={`#/labs/${key}`}>
@@ -199,11 +221,17 @@ export function LabPage({ id }: { id: string }) {
           <h2>{title}</h2>
           {note('prediction', prompt, '写下你预计会发生的变化…')}
           {active === 'review' ? (
-            <CodeReview />
+            <>
+              <CodeReview />
+              <PairTraining />
+            </>
           ) : active === 'rag-6' ? (
             <PolicyLab />
           ) : (
-            <Lab id={active} standalone />
+            <>
+              <Lab id={active} standalone />
+              <ExtraLab id={active} />
+            </>
           )}
           {active === 'rag-6' && (
             <a className="plan-link" href="#/project/04/kit">

@@ -167,6 +167,11 @@ export function Reader({ lesson }: { lesson: Lesson }) {
             </section>
           ))}
           <Lab id={lesson.id} />
+          {['node-2', 'node-5', 'llm-2', 'rag-2', 'ship-3'].includes(lesson.id) && (
+            <a className="deep-link" href={`#/labs/${lesson.id}`}>
+              进入本课交互实验 <ArrowRight size={16} />
+            </a>
+          )}
           {lesson.id === 'rag-6' && (
             <a className="deep-link" href="#/labs/rag-6">
               交互实验 · 政策检索与引用 <ArrowRight size={16} />

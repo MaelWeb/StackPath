@@ -1864,3 +1864,37 @@ details[open] > summary > svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.mobile-labs {
+  display: none;
+}
+@media (max-width: 750px) {
+  .mobile-labs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .mobile-labs select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .experiment-list {
+    display: none;
+  }
+}
+
+.training summary {
+  color: var(--tag);
+  font-weight: 600;
+}
+.training .experiment-note {
+  margin-top: 16px;
+}
+.training .tabs {
+  margin: 12px 0;
+}
