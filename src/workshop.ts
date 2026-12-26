@@ -63,6 +63,22 @@ export const kits = {
     lab: 'agent-4',
     experiment: '转派与重试',
   },
+  '06': {
+    title: '评测交付',
+    version: 'release-v1',
+    field: 'releaseReceipt',
+    file: 'release-workshop.zip',
+    result: 'release-result.json',
+    checks: ['评测统计', '灰度与降级', '作品复盘'],
+    heading: '正确率达标，为什么还要回退？',
+    description:
+      '回放 10 个独立样本，比较模板、模拟模型直答与检索增强的成本、延迟和错误承诺。生成 Markdown 复盘，演练故障时的人工回退。',
+    demo: 'node release/demo.mjs',
+    check: 'node release/check.mjs',
+    source: 'release/starter.mjs',
+    lab: 'ship-4',
+    experiment: '灰度与降级',
+  },
 } as const
 
 export type KitStage = keyof typeof kits

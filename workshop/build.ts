@@ -11,6 +11,11 @@ function exercise(folder: string, ...extras: string[]) {
   ]
 }
 const archives = {
+  'release-workshop.zip': [
+    'policy/data.mjs',
+    'policy/solution.mjs',
+    ...exercise('release', 'fixtures.mjs', 'demo.mjs'),
+  ],
   'agent-workshop.zip': exercise('agent', 'store.mjs', 'server.mjs', 'index.html'),
   'policy-workshop.zip': exercise('policy', 'data.mjs', 'demo.mjs'),
   'drafts-workshop.zip': ['inbox.json', ...exercise('drafts', 'server.mjs', 'index.html')],

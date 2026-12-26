@@ -1,3 +1,4 @@
+import { ReleaseLab } from './ReleaseLab'
 import { ApprovalLab } from './ApprovalLab'
 import { DraftLab } from './DraftLab'
 import { useState } from 'react'
@@ -288,6 +289,7 @@ const labs: Record<string, typeof EventLoop> = {
   'agent-1': Loop,
   'agent-4': ApprovalLab,
   'ship-1': Evaluation,
+  'ship-4': ReleaseLab,
 }
 
 export function Lab({ id, standalone = false }: { id: string; standalone?: boolean }) {
