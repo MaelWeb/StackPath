@@ -3,6 +3,11 @@ import assert from 'node:assert/strict'
 import { portfolio, matchTerms, profiles, stageSummary } from '../src/career.ts'
 import { parseBackup } from '../src/study.ts'
 import { kitStages } from '../src/workshop.ts'
+import { connections } from '../src/content/connections.ts'
+import { experiments } from '../src/content/experiments.ts'
+import { taskFor } from '../src/route.ts'
+import { findLesson, projectIds } from '../src/content/course.ts'
+
 const data = {
   completed: [],
   tasks: ['02-1'],
@@ -38,4 +43,18 @@ test('三种岗位均关联六个阶段，按原文匹配关键词', () => {
   assert.equal(profiles.length, 3)
   for (const role of profiles) assert.deepEqual([...role.order].sort(), kitStages)
   assert.deepEqual(matchTerms('React 经验，熟悉 rag 和知识库', 3), ['RAG', '知识库'])
+})
+
+test('知识关联覆盖六个阶段，每条都能到达实验、课程、实战和面试题', () => {
+  const ids = new Set(connections.map((n) => n.id))
+  assert.equal(ids.size, connections.length)
+  assert.equal(new Set(connections.map((n) => taskFor(n.lesson).stage.number)).size, 6)
+  for (const n of connections) {
+    assert.ok(findLesson(n.lesson))
+    const task = taskFor(n.lesson)
+    assert.ok(projectIds.includes(task.id) && task.stage.interview)
+    assert.ok(experiments.some(([key]) => key === n.lab))
+    assert.ok(n.pre && n.boundary && n.related.every((key) => ids.has(key)))
+  }
+  assert.equal(experiments.length, new Set(experiments.map(([key]) => key)).size)
 })

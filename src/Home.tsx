@@ -137,6 +137,9 @@ function Directory() {
     <section className="directory">
       <div className="spread directory-title">
         <h2>课程目录</h2>
+        <a className="plan-link" href="#/map">
+          知识图谱 <ArrowRight size={14} />
+        </a>
         <Button
           variant="ghost"
           size="sm"

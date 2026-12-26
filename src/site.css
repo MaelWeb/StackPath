@@ -1955,3 +1955,31 @@ details[open] > summary > svg {
 .career .plan-controls {
   justify-content: space-between;
 }
+.knowledge-edge {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  color: var(--tag);
+  align-items: center;
+  margin: 18px 0;
+}
+.knowledge-edge b {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 18px 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.knowledge .explain {
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.knowledge .plan-links {
+  margin-top: 12px;
+}
+.knowledge .pipeline {
+  margin-bottom: 16px;
+}
+.knowledge .pipeline li {
+  padding: 14px 0;
+}

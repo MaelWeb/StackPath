@@ -163,7 +163,7 @@ function Settings() {
       <DialogContent>
         <DialogTitle>学习设置</DialogTitle>
         <DialogDescription>
-          学习进度、收藏、错题与笔记仅保存在当前浏览器。请在清除缓存或换设备前导出备份。
+          学习进度、笔记、实验和求职记录仅保存在当前浏览器。完整备份包含这些记录。请在清除缓存或换设备前导出备份。
         </DialogDescription>
         <div className="spread">
           <span>课程正文字号</span>
@@ -204,7 +204,8 @@ export function Header({ page }: { page: string }) {
                 key={path}
                 href={`#/${path}`}
                 aria-current={
-                  (page === 'lesson' || page === 'assessment' ? '' : page) === path
+                  (page === 'lesson' || page === 'assessment' || page === 'map' ? '' : page) ===
+                  path
                     ? 'page'
                     : undefined
                 }
