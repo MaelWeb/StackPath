@@ -66,6 +66,7 @@ export const scenarios = [
   {
     area: 'Agent 工程',
     lesson: 'agent-4',
+    lab: '转派与重试',
     question: '用户审批转派期间，工单负责人变了。工具执行前应做什么？',
     options: [
       '服务端复核权限和版本，冲突时重新确认',

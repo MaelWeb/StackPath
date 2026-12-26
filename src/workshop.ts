@@ -47,6 +47,22 @@ export const kits = {
     lab: 'rag-6',
     experiment: '政策检索与引用',
   },
+  '05': {
+    title: '审批转派',
+    version: 'agent-v1',
+    field: 'agentReceipt',
+    file: 'agent-workshop.zip',
+    result: 'agent-result.json',
+    checks: ['工具边界', '审批与版本', '重试与恢复'],
+    heading: '转派已提交，但页面没有收到响应',
+    description:
+      '从只读订单工具开始，在本地审批页核对变更。分别撤销权限、改变工单版本和模拟响应丢失，检查 SQLite 操作记录。',
+    demo: 'node agent/server.mjs',
+    check: 'node agent/check.mjs',
+    source: 'agent/starter.mjs',
+    lab: 'agent-4',
+    experiment: '转派与重试',
+  },
 } as const
 
 export type KitStage = keyof typeof kits

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>栈途 · 转派审批</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 6vh auto;
+      padding: 0 16px;
+      background: #f4f8f7;
+      color: #163b33;
+      font: 16px/1.7 system-ui;
+    }
+    section {
+      background: white;
+      border: 1px solid #d2e5db;
+      padding: 16px;
+      border-radius: 14px;
+      margin: 14px 0;
+    }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      background: #007958;
+      cursor: pointer;
+      margin: 4px;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    pre,
+    p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    output {
+      color: #ac4127;
+    }
+  </style>
+  <h1>工单转派审批</h1>
+  <p>本机练习 · 仅操作模拟工单，不发送邮件、不执行退款。</p>
+  <section>
+    <strong id="state"></strong>
+    <p id="proposal"></p>
+    <button id="plan">查询并建议转派</button><button id="permission">切换权限</button
+    ><button id="change">模拟版本变化</button>
+  </section>
+  <section>
+    <label><input type="checkbox" id="confirm" />已核对负责人和工单版本，确认转派</label><br />
+    <label><input type="checkbox" id="lost" />模拟提交后丢失响应</label><br />
+    <button id="execute" disabled>提交当前操作</button>
+    <output></output>
+  </section>
+  <h2>执行轨迹</h2>
+  <pre id="trace"></pre>
+  <h2>已提交的操作</h2>
+  <pre id="history"></pre>
+  <script type="module">
+    const $ = (id) => document.getElementById(id)
+    let operation = ''
+    async function send(action) {
+      const query = new URLSearchParams({
+        id: operation,
+        confirmed: $('confirm').checked ? 'yes' : 'no',
+        lost: $('lost').checked ? 'yes' : 'no',
+      })
+      try {
+        const res = await fetch('/' + action + '?' + query, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        })
+        const { ticket, pending, canAssign, actions, log } = await res.json()
+        $('state').textContent =
+          ticket.id +
+          ' · ' +
+          ticket.owner +
+          ' · v' +
+          ticket.version +
+          ' · ' +
+          (canAssign ? '有转派权限' : '无转派权限')
+        if (operation !== (pending?.operation ?? '')) $('confirm').checked = false
+        operation = pending?.operation ?? ''
+        $('execute').disabled = !pending
+        $('proposal').textContent = pending
+          ? pending.previous + ' → ' + pending.target + ' · v' + pending.version + '\n' + operation
+          : '先查询订单，核对变更前后差异。'
+        $('trace').textContent = log.join('\n')
+        $('history').textContent =
+          actions
+            .map((a) => a.operation + ' · ' + a.actor + ' · ' + a.previous + ' → ' + a.target)
+            .join('\n') || '暂无记录'
+        document.querySelector('output').textContent = ''
+      } catch {
+        $('lost').checked = false
+        document.querySelector('output').textContent = '响应丢失。请重试当前操作，不要生成新编号。'
+      }
+    }
+    for (const id of ['plan', 'execute', 'permission', 'change']) $(id).onclick = () => send(id)
+    send('state')
+  </script>
+</html>
