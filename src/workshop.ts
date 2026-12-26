@@ -31,6 +31,22 @@ export const kits = {
     lab: 'llm-5',
     experiment: '流式草稿与取消',
   },
+  '04': {
+    title: '售后知识库',
+    version: 'policy-v1',
+    field: 'policyReceipt',
+    file: 'policy-workshop.zip',
+    result: 'policy-result.json',
+    checks: ['版本边界', '检索评测', '引用与拒答'],
+    heading: '同一封来信，为何适用两种退货期限？',
+    description:
+      '用 20 个标注问题比较关键词与混合检索。切换购买日期，观察条款、引用与转人工条件。所有政策和向量均为本地模拟。',
+    demo: 'node policy/demo.mjs',
+    check: 'node policy/check.mjs',
+    source: 'policy/starter.mjs',
+    lab: 'rag-6',
+    experiment: '政策检索与引用',
+  },
 } as const
 
 export type KitStage = keyof typeof kits

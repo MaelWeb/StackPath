@@ -203,6 +203,11 @@ export function LabPage({ id }: { id: string }) {
           ) : (
             <Lab id={active} standalone />
           )}
+          {active === 'rag-6' && (
+            <a className="plan-link" href="#/project/04/kit">
+              用 20 个问题复验检索与引用 →
+            </a>
+          )}
           {note(
             'reflection',
             '实验复盘',
