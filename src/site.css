@@ -1648,3 +1648,129 @@ details[open] > summary > svg {
 .focused-task {
   outline: 1px solid var(--brand);
 }
+
+.experiment-grid {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: var(--gap);
+  margin-top: 24px;
+  align-items: start;
+}
+.experiment-list {
+  padding: 10px;
+}
+.experiment-list a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.experiment-list a span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.experiment-list a[aria-current],
+.experiment-list a:hover {
+  background: var(--soft);
+  color: var(--tag);
+  font-weight: 600;
+}
+.experiment {
+  padding: clamp(16px, 3vw, 32px);
+}
+.experiment h2,
+.kit h3 {
+  margin: 8px 0 14px;
+}
+.experiment-note {
+  display: grid;
+  gap: 10px;
+  line-height: 1.7;
+}
+.experiment .plan-links,
+.kit .plan-links {
+  margin: 12px 0;
+}
+.experiment input[type='checkbox'] {
+  appearance: auto;
+  accent-color: var(--primary);
+}
+.experiment pre {
+  overflow: auto;
+  font-size: 13px;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 9px;
+  margin: 14px 0;
+}
+.pipeline {
+  counter-reset: step;
+}
+.pipeline li {
+  counter-increment: step;
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+.pipeline b {
+  display: block;
+  color: var(--tag);
+}
+.pipeline b:before {
+  content: counter(step, decimal-leading-zero) '  ';
+  font-variant-numeric: tabular-nums;
+}
+.kit small {
+  color: var(--muted-foreground);
+}
+@media (max-width: 1170px) and (min-width: 751px) {
+  .site-header .wrap {
+    gap: 18px;
+  }
+  nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 1040px) and (min-width: 751px) {
+  .logo span {
+    display: none;
+  }
+}
+@media (max-width: 840px) and (min-width: 751px) {
+  nav a svg {
+    display: none;
+  }
+}
+@media (max-width: 750px) {
+  .experiment-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .experiment-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+  }
+  .experiment-list a {
+    font-size: 13px;
+    gap: 5px;
+    padding: 9px 4px;
+  }
+  .experiment .lab {
+    padding: 14px;
+  }
+}
+@media (max-width: 465px) {
+  nav a svg {
+    display: none;
+  }
+  nav a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .experiment-list a span {
+    display: none;
+  }
+}

@@ -211,7 +211,7 @@ const labs: Record<string, typeof EventLoop> = {
   'ship-1': Evaluation,
 }
 
-export function Lab({ id }: { id: string }) {
+export function Lab({ id, standalone = false }: { id: string; standalone?: boolean }) {
   const Exercise = labs[id]
   if (!Exercise) return null
   return (
@@ -221,6 +221,11 @@ export function Lab({ id }: { id: string }) {
         交互实验 · 模拟演示
       </h3>
       <Exercise />
+      {!standalone && (
+        <a className="plan-link" href={`#/labs/${id}`}>
+          进入实验室记录预测与复盘 →
+        </a>
+      )}
     </section>
   )
 }

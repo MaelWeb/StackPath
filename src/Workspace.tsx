@@ -1,3 +1,4 @@
+import { Workshop } from './Workshop'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -64,6 +65,7 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
           </p>
         </div>
       </details>
+      <Workshop />
       <h2>项目里程碑</h2>
       {stages.map((stage) => (
         <details key={stage.number} className="panel milestone" open={stage.index === active}>
@@ -105,6 +107,9 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
                       }
                     />
                     任务 {i + 1} · {description}
+                    {stage.index === 0 &&
+                      data.receipt &&
+                      (data.receipt.passed[i] ? '（本地自测通过）' : '（本地自测未通过）')}
                   </label>
                   <div className="plan-links">
                     {stage.stepLessons[i].map((lessonId) => (

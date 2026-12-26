@@ -1,3 +1,4 @@
+import { LabPage } from './LabPage'
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Header } from './Header'
@@ -16,7 +17,12 @@ export function App() {
   const [, page = '', id = '', step = ''] = hash.split('/')
   const lesson = page === 'lesson' ? findLesson(id) : undefined
   useEffect(() => {
-    const title = page === 'assessment' ? '能力诊断' : (lesson?.title ?? 'AI 全栈工程师成长路线')
+    const title =
+      page === 'labs'
+        ? '交互实验室'
+        : page === 'assessment'
+          ? '能力诊断'
+          : (lesson?.title ?? 'AI 全栈工程师成长路线')
     document.title = `${title} · 栈途 StackPath`
     if (lesson && step === 'lab') {
       const lab = document.querySelector<HTMLElement>('main .lab')
@@ -39,6 +45,8 @@ export function App() {
       <main className="wrap" tabIndex={-1}>
         {lesson ? (
           <Reader lesson={lesson} key={id} />
+        ) : page === 'labs' ? (
+          <LabPage id={id} />
         ) : page === 'assessment' ? (
           <AssessmentPage retake={id === 'new'} />
         ) : page === 'notes' ? (

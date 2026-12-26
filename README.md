@@ -6,6 +6,12 @@
 
 后续方向、建议优先级和分期验收目标见[产品路线图](docs/roadmap.md)。
 
+## 实验与配套工程
+
+- `#/labs` 提供 8 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
+- `#/project` 提供阶段 01 的 ZIP 和自测结果导入。使用 Node.js 24.2+，详见[邮件导入与代码评审练习](workshop/README.md)。实战工程无需安装依赖。
+- 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成 `mail-workshop.zip`。运行 `node --test` 验证打包内容、初始失败和参考实现。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
+
 ## 本地运行
 
 使用 Node.js 24 和 npm，在项目根目录执行 `npm ci`，然后执行 `npm run dev`。`npm run lint` 检查源码，`npm run build` 执行类型检查并构建到 `dist/`，`npm run preview` 在本地预览静态构建。

@@ -1,3 +1,4 @@
+import { validReceipt, type Receipt } from './workshop.ts'
 import { today, validAssessment, type Assessment } from './route.ts'
 import {
   createContext,
@@ -16,6 +17,8 @@ export function dayKey(date = new Date()) {
 
 const storageKey = 'stackpath:progress:v1'
 interface Progress {
+  experiments?: Record<string, string>
+  receipt?: Receipt
   assessment?: Assessment
   completed: string[]
   saved: string[]
@@ -53,6 +56,16 @@ export function parseBackup(text: string): Progress {
   const hasLesson = (id: string) => Boolean(findLesson(id))
   if (
     !obj ||
+    (obj.experiments !== undefined &&
+      (!obj.experiments ||
+        typeof obj.experiments !== 'object' ||
+        Array.isArray(obj.experiments) ||
+        !Object.entries(obj.experiments).every(
+          ([key, value]) =>
+            /^(review|[a-z]+-[0-9]+)-(prediction|reflection)$/.test(key) &&
+            typeof value === 'string',
+        ))) ||
+    (obj.receipt !== undefined && !validReceipt(obj.receipt)) ||
     (obj.assessment !== undefined && !validAssessment(obj.assessment)) ||
     typeof obj.dark !== 'boolean' ||
     typeof obj.large !== 'boolean' ||
@@ -71,6 +84,8 @@ export function parseBackup(text: string): Progress {
     throw new Error('备份格式不正确')
   }
   return {
+    ...(obj.receipt ? { receipt: obj.receipt } : {}),
+    ...(obj.experiments ? { experiments: obj.experiments } : {}),
     assessment: obj.assessment,
     dark: obj.dark,
     large: obj.large,

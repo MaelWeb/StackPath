@@ -4,6 +4,7 @@ import {
   BookOpenCheck,
   Download,
   FolderKanban,
+  FlaskConical,
   Map,
   Moon,
   NotebookPen,
@@ -26,6 +27,7 @@ import { parseBackup, useStudy } from './study'
 const menu = [
   { path: '', title: '学习路线', icon: Map },
   { path: 'project', title: '实战项目', icon: FolderKanban },
+  { path: 'labs', title: '实验室', icon: FlaskConical },
   { path: 'review', title: '复习中心', icon: BookOpenCheck },
   { path: 'notes', title: '我的笔记', icon: NotebookPen },
 ]

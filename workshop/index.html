@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>栈途 · 邮件导入服务</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 6vh auto;
+      padding: 0 18px;
+      background: #f4f8f7;
+      color: #163b33;
+      font: 16px/1.65 system-ui;
+    }
+    textarea,
+    section {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #d0e1da;
+      border-radius: 12px;
+      padding: 14px;
+      background: white;
+      margin: 12px 0;
+    }
+    textarea {
+      font: 14px/1.65 monospace;
+    }
+    button {
+      padding: 9px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #007958;
+      color: white;
+      cursor: pointer;
+      margin: 4px;
+    }
+    progress {
+      accent-color: #007958;
+      width: 100%;
+    }
+    output {
+      color: #ad4545;
+    }
+    section {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <h1>邮件导入服务</h1>
+  <label for="mails">模拟收件箱 · 编辑 JSON 后提交，可并行发起多批导入。</label>
+  <textarea id="mails" rows="9"></textarea>
+  <div>
+    <button id="send">开始导入</button><button id="normal">正常样本</button
+    ><button id="missing">缺少主题</button><button id="long">超长主题</button>
+  </div>
+  <output></output>
+  <main></main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id)
+    const output = document.querySelector('output')
+    const inbox = await (await fetch('/inbox.json')).json()
+    function load(data) {
+      $('mails').value = JSON.stringify(data, null, 2)
+      output.textContent = ''
+    }
+    load(inbox)
+    $('normal').onclick = () => load(inbox)
+    $('missing').onclick = () => load([{ id: 'M47' }])
+    $('long').onclick = () => load([{ id: 'M48', subject: '退'.repeat(81) }])
+    async function request(path, method = 'GET', body) {
+      const res = await fetch(path, {
+        method,
+        body,
+        headers: { 'Content-Type': 'application/json' },
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      return data
+    }
+    $('send').onclick = async () => {
+      output.textContent = ''
+      try {
+        let job = await request('/imports', 'POST', $('mails').value)
+        const path = '/imports/' + job.id
+        const row = document.createElement('section')
+        document.querySelector('main').prepend(row)
+        const label = document.createElement('div')
+        const bar = document.createElement('progress')
+        const stop = document.createElement('button')
+        row.append(label, bar, stop)
+        stop.textContent = '取消导入'
+        stop.onclick = () => request(path, 'DELETE').catch((e) => (output.textContent = e.message))
+        bar.max = job.total
+        while (true) {
+          label.textContent = job.id + ' · ' + job.status + ' · ' + job.count + ' / ' + job.total
+          bar.value = job.count
+          if (job.status !== 'running') break
+          await new Promise((resolve) => setTimeout(resolve, 250))
+          job = await request(path)
+        }
+        stop.remove()
+      } catch (error) {
+        output.textContent = error.message
+      }
+    }
+  </script>
+</html>

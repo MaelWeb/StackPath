@@ -167,6 +167,11 @@ export function Reader({ lesson }: { lesson: Lesson }) {
             </section>
           ))}
           <Lab id={lesson.id} />
+          {lesson.id === 'rag-6' && (
+            <a className="deep-link" href="#/labs/rag-6">
+              交互实验 · 政策检索与引用 <ArrowRight size={16} />
+            </a>
+          )}
           <h2>读一段代码</h2>
           <Example lesson={lesson} />
           <h2>动手练习</h2>
