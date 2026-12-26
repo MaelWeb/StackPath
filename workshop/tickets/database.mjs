@@ -41,6 +41,7 @@ export async function withDatabase(work) {
     },
   })
   let pool
+  const clients = new Set()
   async function open() {
     await cluster.start()
     pool = new pg.Pool({
@@ -49,10 +50,14 @@ export async function withDatabase(work) {
       statement_timeout: 5000,
       connectionTimeoutMillis: 5000,
     })
+    pool.on('connect', (client) => clients.add(client))
+    pool.on('remove', (client) => clients.delete(client))
     return pool
   }
   async function close() {
     await pool.end()
+    // pg-pool 清空池后，空闲连接可能仍在断开。等最后一个连接关闭再停库。
+    while (clients.size) await once(pool, 'remove')
     await cluster.stop()
     pool = undefined
   }
