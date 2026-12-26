@@ -19,6 +19,10 @@
 - 每阶段的验收结果分开保存。阶段 01 导入 result.json，阶段 02 导入 tickets-result.json，阶段 03 导入 drafts-result.json。导入不会自动勾选实战任务。
 - 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成各阶段 ZIP。运行 `node --test` 验证打包内容、无依赖工程的初始失败与参考实现，以及报告兼容性。运行 `npm ci --prefix workshop/tickets` 后执行 `node workshop/tickets/verify.mjs` 检查阶段 02 的 PostgreSQL 行为、退出码和报告。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
 
+## 作品与求职
+
+首页可进入 `#/career` 填写并导出 Markdown 作品集，`#/career/roles` 做岗位关键词对照，`#/career/interview` 进行分阶段追问。岗位要求和面试回答随本地学习备份保存，不会加入作品集。导出前请检查个人填写的内容是否包含机密信息。
+
 ## 本地运行
 
 使用 Node.js 24 和 npm，在项目根目录执行 `npm ci`，然后执行 `npm run dev`。`npm run lint` 检查源码，`npm run build` 执行类型检查并构建到 `dist/`，`npm run preview` 在本地预览静态构建。

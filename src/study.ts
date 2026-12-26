@@ -1,3 +1,4 @@
+import type { CareerData } from './career.ts'
 import { parseReports, type Reports } from './workshop.ts'
 import { today, validAssessment, type Assessment } from './route.ts'
 import {
@@ -11,12 +12,24 @@ import {
 } from 'react'
 import { findLesson, lessons, projectIds } from './content/course.ts'
 
+function validCareer(value: unknown): value is CareerData {
+  return (
+    !!value &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.entries(value).every(
+      ([key, v]) => /^[a-z][a-z0-9-]{0,60}$/.test(key) && typeof v === 'string',
+    )
+  )
+}
+
 export function dayKey(date = new Date()) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-')
 }
 
 const storageKey = 'stackpath:progress:v1'
 interface Progress extends Reports {
+  career?: CareerData
   experiments?: Record<string, string>
   assessment?: Assessment
   completed: string[]
@@ -55,6 +68,7 @@ export function parseBackup(text: string): Progress {
   const hasLesson = (id: string) => Boolean(findLesson(id))
   if (
     !obj ||
+    (obj.career !== undefined && !validCareer(obj.career)) ||
     (obj.experiments !== undefined &&
       (!obj.experiments ||
         typeof obj.experiments !== 'object' ||
@@ -83,6 +97,7 @@ export function parseBackup(text: string): Progress {
   }
   return {
     ...parseReports(obj),
+    ...(obj.career ? { career: obj.career } : {}),
     ...(obj.experiments ? { experiments: obj.experiments } : {}),
     assessment: obj.assessment,
     dark: obj.dark,

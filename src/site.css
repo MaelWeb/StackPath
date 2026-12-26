@@ -1898,3 +1898,60 @@ details[open] > summary > svg {
 .training .tabs {
   margin: 12px 0;
 }
+
+.career-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px clamp(16px, 3vw, 24px);
+}
+.career h1 {
+  margin-top: 8px;
+}
+.career h2 {
+  font-size: 20px;
+  margin: 14px 0;
+}
+.career .scenario {
+  overflow-wrap: anywhere;
+}
+.career .plan-links {
+  margin: 14px 0 4px;
+}
+.career small {
+  color: var(--muted-foreground);
+}
+.career-field {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-weight: 550;
+}
+.career-field textarea {
+  font-weight: 400;
+  line-height: 1.7;
+  min-height: 90px;
+}
+.career summary {
+  margin: 14px 0;
+  color: var(--tag);
+  font-weight: 550;
+}
+.career pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 14px;
+  background: var(--muted);
+  border-radius: 10px;
+}
+.career .plan-controls > select {
+  max-width: 230px;
+}
+.career .plan-controls {
+  justify-content: space-between;
+}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
+  BriefcaseBusiness,
   Bookmark,
   Check,
   ChevronDown,
@@ -247,6 +248,23 @@ export function Home() {
         </a>
       </section>
       <Today />
+      <section className="panel career-entry">
+        <a className="eyebrow" href="#/career">
+          <BriefcaseBusiness size={18} />
+          作品与求职
+        </a>
+        <div className="plan-links">
+          <a className="plan-link" href="#/career">
+            整理作品集
+          </a>
+          <a className="plan-link" href="#/career/roles">
+            岗位对照
+          </a>
+          <a className="plan-link" href="#/career/interview">
+            模拟面试 <ArrowRight size={15} />
+          </a>
+        </div>
+      </section>
       <div className="dashboard">
         <Directory />
         <aside className="overview">

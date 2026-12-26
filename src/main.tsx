@@ -9,6 +9,7 @@ import { findLesson } from './content/course'
 import './index.css'
 import './site.css'
 
+const Career = lazy(() => import('./Career').then(({ Career }) => ({ default: Career })))
 const Notes = lazy(() => import('./Workspace').then(({ Notes }) => ({ default: Notes })))
 const Project = lazy(() => import('./Workspace').then(({ Project }) => ({ default: Project })))
 const Review = lazy(() => import('./Workspace').then(({ Review }) => ({ default: Review })))
@@ -21,11 +22,13 @@ export function App() {
   const lesson = page === 'lesson' ? findLesson(id) : undefined
   useEffect(() => {
     const title =
-      page === 'labs'
-        ? '交互实验室'
-        : page === 'assessment'
-          ? '能力诊断'
-          : (lesson?.title ?? 'AI 全栈工程师成长路线')
+      page === 'career'
+        ? '作品与求职'
+        : page === 'labs'
+          ? '交互实验室'
+          : page === 'assessment'
+            ? '能力诊断'
+            : (lesson?.title ?? 'AI 全栈工程师成长路线')
     document.title = `${title} · 栈途 StackPath`
     if (lesson && step === 'lab') {
       const lab = document.querySelector<HTMLElement>('main .lab')
@@ -49,6 +52,8 @@ export function App() {
         <Suspense fallback={<p role="status">正在加载…</p>}>
           {lesson ? (
             <Reader lesson={lesson} key={id} />
+          ) : page === 'career' ? (
+            <Career tab={id} stageId={step} />
           ) : page === 'labs' ? (
             <LabPage id={id} />
           ) : page === 'assessment' ? (

@@ -138,6 +138,9 @@ export function Project({ stageId, step }: { stageId: string; step: string }) {
               <p>{stage.proof}</p>
               <b>面试追问</b>
               <p>{stage.interview}</p>
+              <a className="plan-link" href={`#/career/interview/${stage.number}`}>
+                练习本阶段追问 <ArrowRight size={15} />
+              </a>
             </div>
             <a className="deep-link" href={`#/lesson/${stage.lessons[0].id}`}>
               学习本阶段课程
@@ -148,6 +151,9 @@ export function Project({ stageId, step }: { stageId: string; step: string }) {
       ))}
       <section className="panel guidance">
         <h3>怎样把它讲成一个资深工程师的案例？</h3>
+        <a href="#/career" className="plan-link">
+          整理并导出作品集 <ArrowRight size={15} />
+        </a>
         <p>
           先给出业务约束，再讲取舍和证据。试着在三分钟内演示一次成功处理、一次无依据转人工、一次超时恢复。说明哪些代码由
           AI 协助，哪些判断是你独立做出的。
