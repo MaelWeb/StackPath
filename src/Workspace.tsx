@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,12 +10,17 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { lessons, projectIds, stages } from './content/course'
+import { findLesson, lessons, projectIds, stages } from './content/course'
 import { dayKey, toggleItem, useStudy } from './study'
 import { BookmarkButton } from './Home'
 import { Quiz } from './Reader'
 
-export function Project({ stageId }: { stageId: string }) {
+export function Project({ stageId, step }: { stageId: string; step: number }) {
+  const focused = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    focused.current?.focus({ preventScroll: true })
+    focused.current?.scrollIntoView({ block: 'center' })
+  }, [])
   const { data, setData } = useStudy()
   const [active] = useState(
     () =>
@@ -77,23 +82,38 @@ export function Project({ stageId }: { stageId: string }) {
           </summary>
           <div className="milestone-body">
             <p>{stage.goal}</p>
-            {stage.steps.map((step, i) => {
+            {stage.steps.map((description, i) => {
               const id = `${stage.number}-${i}`
+              const selected = stage.number === stageId && i + 1 === step
               return (
-                <label key={id}>
-                  <input
-                    type="checkbox"
-                    checked={data.tasks.includes(id)}
-                    onChange={() =>
-                      setData((prev) => ({
-                        ...prev,
-                        tasks: toggleItem(prev.tasks, id),
-                        days: [...new Set([...prev.days, dayKey()])],
-                      }))
-                    }
-                  />
-                  {step}
-                </label>
+                <div
+                  key={id}
+                  className={selected ? 'project-task focused-task' : 'project-task'}
+                  ref={selected ? focused : null}
+                  tabIndex={selected ? -1 : undefined}
+                >
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={data.tasks.includes(id)}
+                      onChange={() =>
+                        setData((prev) => ({
+                          ...prev,
+                          tasks: toggleItem(prev.tasks, id),
+                          days: [...new Set([...prev.days, dayKey()])],
+                        }))
+                      }
+                    />
+                    任务 {i + 1} · {description}
+                  </label>
+                  <div className="plan-links">
+                    {stage.stepLessons[i].map((lessonId) => (
+                      <a className="plan-link" key={lessonId} href={`#/lesson/${lessonId}`}>
+                        {findLesson(lessonId)?.title} <ArrowRight size={14} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
               )
             })}
             <div className="explain">

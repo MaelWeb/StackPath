@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Header } from './Header'
+import { AssessmentPage } from './Assessment'
 import { Home } from './Home'
 import { Reader } from './Reader'
 import { Notes, Project, Review } from './Workspace'
@@ -12,11 +13,17 @@ import './site.css'
 export function App() {
   const [hash, setHash] = useState(location.hash)
   const state = useProgress()
-  const [, page = '', id = ''] = hash.split('/')
+  const [, page = '', id = '', step = ''] = hash.split('/')
   const lesson = page === 'lesson' ? findLesson(id) : undefined
   useEffect(() => {
-    document.title = `${lesson?.title ?? 'AI 全栈工程师成长路线'} · 栈途 StackPath`
-  }, [lesson])
+    const title = page === 'assessment' ? '能力诊断' : (lesson?.title ?? 'AI 全栈工程师成长路线')
+    document.title = `${title} · 栈途 StackPath`
+    if (lesson && step === 'lab') {
+      const lab = document.querySelector<HTMLElement>('main .lab')
+      lab?.focus({ preventScroll: true })
+      lab?.scrollIntoView({ block: 'center' })
+    }
+  }, [lesson, page, step])
   useEffect(() => {
     function navigate() {
       setHash(location.hash)
@@ -32,12 +39,14 @@ export function App() {
       <main className="wrap" tabIndex={-1}>
         {lesson ? (
           <Reader lesson={lesson} key={id} />
+        ) : page === 'assessment' ? (
+          <AssessmentPage retake={id === 'new'} />
         ) : page === 'notes' ? (
           <Notes saved={id === 'saved'} />
         ) : page === 'review' ? (
           <Review />
         ) : page === 'project' ? (
-          <Project key={id} stageId={id} />
+          <Project key={hash} stageId={id} step={Number(step)} />
         ) : (
           <Home />
         )}

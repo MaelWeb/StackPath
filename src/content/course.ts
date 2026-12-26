@@ -1,7 +1,7 @@
 import { Braces, Bot, Database, LibraryBig, Rocket, Sparkles } from 'lucide-react'
-import { backend } from './backend'
-import { model } from './model'
-import { agent } from './agent'
+import { backend } from './backend.ts'
+import { model } from './model.ts'
+import { agent } from './agent.ts'
 
 export const lessons = [...backend, ...model, ...agent]
 
@@ -12,6 +12,11 @@ export const stages = [
     color: 'green',
     goal: '让每封来信都能被稳定接收、查询和取消处理。',
     project: '搭建邮件导入服务',
+    stepLessons: [
+      ['node-3', 'node-4'],
+      ['node-1', 'node-2'],
+      ['node-5', 'node-6'],
+    ],
     steps: [
       '用本地 JSON 模拟收件箱，准备正常、缺字段和超长邮件。',
       '设计 POST /imports 和 GET /imports/:id，异步返回任务状态，前端展示进度。',
@@ -26,6 +31,11 @@ export const stages = [
     color: 'blue',
     goal: '把来信变成可追踪的工单，避免并发处理出错。',
     project: '实现可恢复的工单系统',
+    stepLessons: [
+      ['db-1', 'db-2'],
+      ['db-3', 'db-6'],
+      ['db-4', 'db-5'],
+    ],
     steps: [
       '用 PostgreSQL 建立邮件、工单和操作记录，标记所属组织。',
       '用组织和邮件编号做联合唯一约束，事务内认领工单并记录状态变化。',
@@ -41,6 +51,7 @@ export const stages = [
     color: 'purple',
     goal: '把模型接入真实交互，让草稿始终由用户控制。',
     project: '生成可编辑的回复草稿',
+    stepLessons: [['llm-1', 'llm-2', 'llm-4'], ['llm-3', 'llm-6'], ['llm-5']],
     steps: [
       '定义意图、订单号、缺失信息和草稿的输出结构，先用固定响应代替模型。',
       '把生成中、已取消、超时、完成和人工修改设计成明确状态。',
@@ -55,6 +66,7 @@ export const stages = [
     color: 'gold',
     goal: '让每一条售后承诺都能回到有效的原始条款。',
     project: '接入带版本的售后知识库',
+    stepLessons: [['rag-2'], ['rag-1', 'rag-3', 'rag-4', 'rag-5'], ['rag-6']],
     steps: [
       '自拟两版有不同生效日期的售后政策，给每条规则编号。',
       '为 20 个问题写出应命中的条款，比较关键词与混合检索的前三名结果。',
@@ -70,6 +82,7 @@ export const stages = [
     color: 'indigo',
     goal: '让模型提出建议，把执行权留给可验证的业务逻辑。',
     project: '编排查询、确认和转派',
+    stepLessons: [['agent-1', 'agent-2', 'agent-5', 'agent-6'], ['agent-4'], ['agent-3']],
     steps: [
       '实现只读模拟订单工具。约束参数、调用次数和执行时限。',
       '在界面展示转派前后的差异。人工确认后由服务端复核权限和工单版本。',
@@ -84,6 +97,7 @@ export const stages = [
     color: 'coral',
     goal: '用复现得出的数据判断 AI 功能是否值得发布。',
     project: '评测、灰度与作品复盘',
+    stepLessons: [['ship-1'], ['ship-2', 'ship-3', 'ship-4'], ['ship-5', 'ship-6']],
     steps: [
       '额外准备 10 个不参与调参的样本，对比人工模板、模型直答和检索增强方案。',
       '记录正确完成数、延迟、错误承诺和成本，演示一次回退到无 AI 的流程。',

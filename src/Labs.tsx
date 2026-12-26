@@ -215,7 +215,7 @@ export function Lab({ id }: { id: string }) {
   const Exercise = labs[id]
   if (!Exercise) return null
   return (
-    <section className="lab">
+    <section className="lab" tabIndex={-1}>
       <h3>
         <FlaskConical size={19} />
         交互实验 · 模拟演示

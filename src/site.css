@@ -1548,3 +1548,103 @@ details[open] > summary > svg {
     width: 90px;
   }
 }
+
+.plan,
+.scenario {
+  padding: clamp(16px, 3vw, 24px);
+  margin-top: 18px;
+}
+.plan .spread,
+.plan-controls,
+.plan-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+}
+.plan h3,
+.scenario legend .eyebrow {
+  margin: 8px 0;
+}
+.plan p,
+.scenario p {
+  color: var(--ink);
+  line-height: 1.7;
+  margin: 6px 0;
+}
+.plan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tag);
+  font-weight: 550;
+  font-size: 14px;
+  min-height: 30px;
+}
+.plan-link:hover {
+  text-decoration: underline;
+}
+.plan-link svg {
+  flex: none;
+}
+.plan .plan-links,
+.assessment .plan-links,
+.assessment .plan-controls {
+  margin-top: 16px;
+}
+.plan-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  flex: 1 1 235px;
+  min-width: 0;
+}
+.plan-controls select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+}
+.scenario fieldset {
+  min-width: 0;
+}
+.scenario legend {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.scenario fieldset label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.scenario input {
+  appearance: auto;
+  flex: none;
+  accent-color: var(--primary);
+}
+.scenario fieldset label:hover,
+.scenario fieldset label:has(:checked),
+.focused-task {
+  background: var(--soft);
+  color: var(--tag);
+}
+.project-task {
+  padding: 10px;
+  border-radius: 10px;
+}
+.project-task label {
+  margin: 0 0 4px;
+}
+.project-task .plan-links {
+  margin-left: 29px;
+  gap: 2px 16px;
+}
+.focused-task {
+  outline: 1px solid var(--brand);
+}

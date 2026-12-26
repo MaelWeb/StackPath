@@ -201,7 +201,11 @@ export function Header({ page }: { page: string }) {
               <a
                 key={path}
                 href={`#/${path}`}
-                aria-current={(page === 'lesson' ? '' : page) === path ? 'page' : undefined}
+                aria-current={
+                  (page === 'lesson' || page === 'assessment' ? '' : page) === path
+                    ? 'page'
+                    : undefined
+                }
               >
                 <Icon />
                 {title}

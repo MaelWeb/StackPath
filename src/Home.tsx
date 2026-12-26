@@ -15,6 +15,7 @@ import {
   Play,
   Route,
 } from 'lucide-react'
+import { Today } from './Assessment'
 import { Button } from '@/components/ui/button'
 import { estimatedMinutes, lessons, stages } from './content/course'
 import { dayKey, toggleItem, useStudy } from './study'
@@ -127,8 +128,9 @@ function Overview() {
 }
 
 function Directory() {
-  const { data, current } = useStudy()
-  const [expanded, setExpanded] = useState([Math.floor(lessons.indexOf(current) / 6)])
+  const { data, current, next } = useStudy()
+  const selectedLesson = next?.lesson ?? current
+  const [expanded, setExpanded] = useState([Math.floor(lessons.indexOf(selectedLesson) / 6)])
   const all = expanded.length === stages.length
   return (
     <section className="directory">
@@ -176,7 +178,7 @@ function Directory() {
               <ol>
                 {stage.lessons.map((l) => {
                   const isDone = data.completed.includes(l.id)
-                  const selected = current.id === l.id && !isDone
+                  const selected = selectedLesson.id === l.id && !isDone
                   return (
                     <li key={l.id} className={selected ? 'selected' : ''}>
                       <a href={`#/lesson/${l.id}`}>
@@ -209,8 +211,16 @@ function Directory() {
 }
 
 export function Home() {
-  const { data, current } = useStudy()
-  const complete = data.completed.length === lessons.length
+  const { data, current, next } = useStudy()
+  function primaryAction() {
+    if (!next) return { href: '#/review', label: '开始复习' }
+    if (data.last === current.id && !data.completed.includes(current.id)) {
+      return { href: `#/lesson/${current.id}`, label: '继续学习' }
+    }
+    if (next.practice) return { href: next.href, label: '前往实战' }
+    return { href: `#/lesson/${next.lesson.id}`, label: data.last ? '继续学习' : '开始学习' }
+  }
+  const { href, label } = primaryAction()
   return (
     <>
       <section className="hero">
@@ -231,10 +241,12 @@ export function Home() {
             <Clock3 />约 {Math.round(estimatedMinutes / 60)} 小时
           </span>
         </div>
-        <a className="primary-link" href={complete ? '#/review' : `#/lesson/${current.id}`}>
-          {complete ? '开始复习' : data.last ? '继续学习' : '开始学习'} <ArrowRight size={18} />
+        <a className="primary-link" href={href}>
+          {label}
+          <ArrowRight size={18} />
         </a>
       </section>
+      <Today />
       <div className="dashboard">
         <Directory />
         <aside className="overview">

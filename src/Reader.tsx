@@ -16,9 +16,10 @@ import {
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import type { Lesson } from './content/types'
-import { lessons, stages } from './content/course'
+import { lessons } from './content/course'
 import { dayKey, toggleItem, useStudy } from './study'
 import { BookmarkButton } from './Home'
+import { taskFor } from './route'
 import { Lab } from './Labs'
 import { LessonVideo } from './LessonVideo'
 
@@ -124,7 +125,8 @@ function LessonNotes({ lesson }: { lesson: Lesson }) {
 export function Reader({ lesson }: { lesson: Lesson }) {
   const { data, setData } = useStudy()
   const index = lessons.indexOf(lesson)
-  const stage = stages[Math.floor(index / 6)]
+  const task = taskFor(lesson.id)
+  const stage = task.stage
   const done = data.completed.includes(lesson.id)
   const next = lessons[index + 1]
   useEffect(() => {
@@ -176,6 +178,9 @@ export function Reader({ lesson }: { lesson: Lesson }) {
             </summary>
             <p>{lesson.solution}</p>
           </details>
+          <a className="deep-link" href={task.href}>
+            实战任务 {task.step + 1} · {stage.steps[task.step]} <ArrowRight size={16} />
+          </a>
           <h2>随堂自测</h2>
           <Quiz lesson={lesson} />
           <a
@@ -196,7 +201,7 @@ export function Reader({ lesson }: { lesson: Lesson }) {
               <Check />
               {done ? '已完成 · 撤销' : '标记完成'}
             </Button>
-            <a href={next ? `#/lesson/${next.id}` : '#/project'}>
+            <a href={next ? `#/lesson/${next.id}` : task.href}>
               {next ? '下一节' : '前往实战'}
               <ArrowRight size={17} />
             </a>
@@ -216,7 +221,7 @@ export function Reader({ lesson }: { lesson: Lesson }) {
                 {l.title}
               </a>
             ))}
-            <a href={`#/project/${stage.number}`} className="highlight">
+            <a href={task.href} className="highlight">
               阶段实战：{stage.project}
               <ChevronRight size={14} />
             </a>

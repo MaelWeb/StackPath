@@ -1,3 +1,4 @@
+import { today, validAssessment, type Assessment } from './route.ts'
 import {
   createContext,
   useCallback,
@@ -7,7 +8,7 @@ import {
   useState,
   type SetStateAction,
 } from 'react'
-import { findLesson, lessons, projectIds } from './content/course'
+import { findLesson, lessons, projectIds } from './content/course.ts'
 
 export function dayKey(date = new Date()) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-')
@@ -15,6 +16,7 @@ export function dayKey(date = new Date()) {
 
 const storageKey = 'stackpath:progress:v1'
 interface Progress {
+  assessment?: Assessment
   completed: string[]
   saved: string[]
   mistakes: string[]
@@ -51,6 +53,7 @@ export function parseBackup(text: string): Progress {
   const hasLesson = (id: string) => Boolean(findLesson(id))
   if (
     !obj ||
+    (obj.assessment !== undefined && !validAssessment(obj.assessment)) ||
     typeof obj.dark !== 'boolean' ||
     typeof obj.large !== 'boolean' ||
     typeof obj.last !== 'string' ||
@@ -68,6 +71,7 @@ export function parseBackup(text: string): Progress {
     throw new Error('备份格式不正确')
   }
   return {
+    assessment: obj.assessment,
     dark: obj.dark,
     large: obj.large,
     last: obj.last,
@@ -121,7 +125,7 @@ export function useProgress() {
   }, [])
   const unfinished = lessons.filter((lesson) => !data.completed.includes(lesson.id))
   const current = unfinished.find((l) => l.id === data.last) ?? unfinished[0] ?? lessons[0]
-  return { data, setData, failed, current }
+  return { data, setData, failed, current, next: today(data, current.id) }
 }
 
 export const StudyContext = createContext<ReturnType<typeof useProgress> | null>(null)
