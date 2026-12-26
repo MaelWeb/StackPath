@@ -1774,3 +1774,69 @@ details[open] > summary > svg {
     display: none;
   }
 }
+
+.kit-header,
+.kit-picker,
+.kit-commands li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kit-header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.kit-picker {
+  padding: 4px;
+  background: var(--muted);
+  border-radius: 10px;
+  gap: 4px;
+}
+.kit-picker a {
+  font-size: 14px;
+  font-weight: 550;
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+.kit-picker a[aria-current],
+.kit-picker a:hover {
+  background: var(--card);
+  color: var(--tag);
+  box-shadow: var(--shade);
+}
+.kit-commands {
+  margin: 14px 0;
+  background: var(--muted);
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+.kit-commands li {
+  padding: 7px 0;
+  gap: 4px 12px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.kit-commands code {
+  min-width: 92px;
+  color: var(--tag);
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  .kit-picker a {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+}
+.kit {
+  scroll-margin-top: 18px;
+}
+.claim-options {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.claim-options input {
+  appearance: auto;
+  accent-color: var(--primary);
+}

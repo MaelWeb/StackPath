@@ -1,3 +1,4 @@
+import { kitStages, kits } from './workshop'
 import { Workshop } from './Workshop'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -65,7 +66,7 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
           </p>
         </div>
       </details>
-      <Workshop />
+      <Workshop stage={active === 1 ? '02' : '01'} />
       <h2>项目里程碑</h2>
       {stages.map((stage) => (
         <details key={stage.number} className="panel milestone" open={stage.index === active}>
@@ -84,8 +85,15 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
           </summary>
           <div className="milestone-body">
             <p>{stage.goal}</p>
+            {stage.index < kitStages.length && (
+              <a className="plan-link" href={`#/project/${stage.number}/kit`}>
+                查看本阶段工程和验收结果 <ArrowRight size={14} />
+              </a>
+            )}
             {stage.steps.map((description, i) => {
               const id = `${stage.number}-${i}`
+              const kit = kitStages.find((key) => key === stage.number)
+              const report = kit && data[kits[kit].field]
               const selected = stage.number === stageId && i + 1 === step
               return (
                 <div
@@ -107,9 +115,7 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
                       }
                     />
                     任务 {i + 1} · {description}
-                    {stage.index === 0 &&
-                      data.receipt &&
-                      (data.receipt.passed[i] ? '（本地自测通过）' : '（本地自测未通过）')}
+                    {report && (report.passed[i] ? '（本地自测通过）' : '（本地自测未通过）')}
                   </label>
                   <div className="plan-links">
                     {stage.stepLessons[i].map((lessonId) => (

@@ -1,5 +1,4 @@
-import { LabPage } from './LabPage'
-import { StrictMode, useEffect, useState } from 'react'
+import { lazy, Suspense, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Header } from './Header'
 import { AssessmentPage } from './Assessment'
@@ -10,6 +9,8 @@ import { StudyContext, useProgress } from './study'
 import { findLesson } from './content/course'
 import './index.css'
 import './site.css'
+
+const LabPage = lazy(() => import('./LabPage').then(({ LabPage }) => ({ default: LabPage })))
 
 export function App() {
   const [hash, setHash] = useState(location.hash)
@@ -24,12 +25,17 @@ export function App() {
           ? '能力诊断'
           : (lesson?.title ?? 'AI 全栈工程师成长路线')
     document.title = `${title} · 栈途 StackPath`
+    if (page === 'project' && step === 'kit') {
+      const kit = document.querySelector<HTMLElement>('main .kit')
+      kit?.focus({ preventScroll: true })
+      kit?.scrollIntoView({ block: 'start' })
+    }
     if (lesson && step === 'lab') {
       const lab = document.querySelector<HTMLElement>('main .lab')
       lab?.focus({ preventScroll: true })
       lab?.scrollIntoView({ block: 'center' })
     }
-  }, [lesson, page, step])
+  }, [lesson, page, step, id])
   useEffect(() => {
     function navigate() {
       setHash(location.hash)
@@ -46,7 +52,9 @@ export function App() {
         {lesson ? (
           <Reader lesson={lesson} key={id} />
         ) : page === 'labs' ? (
-          <LabPage id={id} />
+          <Suspense fallback={<p role="status">正在加载实验室…</p>}>
+            <LabPage id={id} />
+          </Suspense>
         ) : page === 'assessment' ? (
           <AssessmentPage retake={id === 'new'} />
         ) : page === 'notes' ? (

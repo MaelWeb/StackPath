@@ -2,34 +2,51 @@ import { readFileSync } from 'node:fs'
 import { zipSync } from 'fflate'
 import type { Plugin } from 'vite'
 
-const files = [
-  'README.md',
-  'index.html',
-  'inbox.json',
-  'starter.mjs',
-  'reference.mjs',
-  'check.mjs',
-  'server.mjs',
-  'review.mjs',
-]
+const archives = {
+  'mail-workshop.zip': [
+    'README.md',
+    'index.html',
+    'inbox.json',
+    'starter.mjs',
+    'reference.mjs',
+    'check.mjs',
+    'server.mjs',
+    'review.mjs',
+  ],
+  'tickets-workshop.zip': [
+    'inbox.json',
+    'reference.mjs',
+    'tickets/README.md',
+    'tickets/package.json',
+    'tickets/package-lock.json',
+    'tickets/database.mjs',
+    'tickets/starter.mjs',
+    'tickets/solution.mjs',
+    'tickets/demo.mjs',
+    'tickets/check.mjs',
+  ],
+} as const
 
-export function workshopZip() {
-  const entries = files.map((name) => [name, readFileSync(new URL(name, import.meta.url))])
+export function workshopZip(name: keyof typeof archives = 'mail-workshop.zip') {
+  const entries = archives[name].map((path) => [path, readFileSync(new URL(path, import.meta.url))])
   return zipSync(Object.fromEntries(entries))
 }
 
 export function workshop(): Plugin {
-  const fileName = 'mail-workshop.zip'
+  const names = Object.keys(archives) as Array<keyof typeof archives>
   return {
     name: 'mail-workshop',
     configureServer(server) {
-      server.middlewares.use('/' + fileName, (_req, res) => {
-        res.setHeader('Content-Type', 'application/zip')
-        res.end(workshopZip())
-      })
+      for (const fileName of names) {
+        server.middlewares.use('/' + fileName, (_req, res) => {
+          res.setHeader('Content-Type', 'application/zip')
+          res.end(workshopZip(fileName))
+        })
+      }
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName, source: workshopZip() })
+      for (const fileName of names)
+        this.emitFile({ type: 'asset', fileName, source: workshopZip(fileName) })
     },
   }
 }

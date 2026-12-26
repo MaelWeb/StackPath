@@ -25,4 +25,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: node --test
+      - run: npm ci --prefix workshop/tickets
+      - run: node workshop/tickets/verify.mjs
       - run: npm run build

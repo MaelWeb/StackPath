@@ -65,6 +65,80 @@ function EventLoop() {
   )
 }
 
+function Claim() {
+  const [atomic, setAtomic] = useState(true)
+  const [failure, setFailure] = useState(true)
+  const [step, setStep] = useState(0)
+  const rollback = failure && atomic
+  const steps = [
+    '小陈和小林同时申请认领工单 T7。两条更新语句都要求负责人为空。',
+    atomic
+      ? '小陈先获得行锁，写入负责人，事务尚未提交。小林等待锁释放。'
+      : '小陈先更新并独立提交负责人。小林的条件更新已无法命中。',
+    failure
+      ? atomic
+        ? '小陈写日志失败。整个事务回滚，负责人恢复为空。'
+        : '小陈写日志失败。负责人已提交，无法一起回滚。'
+      : '小陈成功写入日志，工单状态和操作记录均已提交。',
+    rollback
+      ? '小林获得锁，重新检查负责人为空，认领并写入日志。'
+      : '小林更新了 0 行，没有产生认领日志。',
+  ]
+  return (
+    <>
+      <p>模拟 PostgreSQL 默认隔离级别下的两次条件更新。仅小陈的日志可能失败。</p>
+      <div className="claim-options">
+        <label>
+          <input
+            type="checkbox"
+            checked={atomic}
+            onChange={(e) => {
+              setAtomic(e.target.checked)
+              setStep(0)
+            }}
+          />{' '}
+          认领与日志使用同一事务
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={failure}
+            onChange={(e) => {
+              setFailure(e.target.checked)
+              setStep(0)
+            }}
+          />{' '}
+          模拟小陈写日志失败
+        </label>
+      </div>
+      <ol className="pipeline">
+        {steps.slice(0, step + 1).map((line, i) => (
+          <li key={i}>
+            <b>步骤</b>
+            {line}
+          </li>
+        ))}
+      </ol>
+      <div className="lab-controls">
+        <Button disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}>
+          执行下一步
+        </Button>
+        <Button variant="outline" onClick={() => setStep(0)}>
+          重置
+        </Button>
+      </div>
+      {step === 3 && (
+        <output>
+          负责人 · {rollback ? '小林' : '小陈'}　认领日志 · {failure && !atomic ? '缺失' : '1 条'}
+        </output>
+      )}
+      <a className="plan-link" href="#/project/02/kit">
+        用 PostgreSQL 复验 →
+      </a>
+    </>
+  )
+}
+
 function Delivery() {
   const [count, setCount] = useState(1)
   return (
@@ -204,6 +278,7 @@ function Evaluation() {
 
 const labs: Record<string, typeof EventLoop> = {
   'node-1': EventLoop,
+  'db-3': Claim,
   'db-4': Delivery,
   'llm-1': Tokens,
   'rag-3': Vectors,

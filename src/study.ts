@@ -19,6 +19,7 @@ const storageKey = 'stackpath:progress:v1'
 interface Progress {
   experiments?: Record<string, string>
   receipt?: Receipt
+  ticketReceipt?: Receipt
   assessment?: Assessment
   completed: string[]
   saved: string[]
@@ -65,6 +66,7 @@ export function parseBackup(text: string): Progress {
             /^(review|[a-z]+-[0-9]+)-(prediction|reflection)$/.test(key) &&
             typeof value === 'string',
         ))) ||
+    (obj.ticketReceipt !== undefined && !validReceipt(obj.ticketReceipt, '02')) ||
     (obj.receipt !== undefined && !validReceipt(obj.receipt)) ||
     (obj.assessment !== undefined && !validAssessment(obj.assessment)) ||
     typeof obj.dark !== 'boolean' ||
@@ -84,6 +86,7 @@ export function parseBackup(text: string): Progress {
     throw new Error('备份格式不正确')
   }
   return {
+    ...(obj.ticketReceipt ? { ticketReceipt: obj.ticketReceipt } : {}),
     ...(obj.receipt ? { receipt: obj.receipt } : {}),
     ...(obj.experiments ? { experiments: obj.experiments } : {}),
     assessment: obj.assessment,

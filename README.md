@@ -8,9 +8,11 @@
 
 ## 实验与配套工程
 
-- `#/labs` 提供 8 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
-- `#/project` 提供阶段 01 的 ZIP 和自测结果导入。使用 Node.js 24.2+，详见[邮件导入与代码评审练习](workshop/README.md)。实战工程无需安装依赖。
-- 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成 `mail-workshop.zip`。运行 `node --test` 验证打包内容、初始失败和参考实现。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
+- `#/labs` 提供 9 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
+- `#/project` 提供阶段 01 的 ZIP 和自测结果导入。使用 Node.js 24.2+，详见[邮件导入与代码评审练习](workshop/README.md)。阶段 01 无需安装依赖。
+- `#/project/02/kit` 提供[阶段 02 工单工程](workshop/tickets/README.md)。下载并完整解压后，在 tickets 目录运行 `npm ci`、`npm start`、`npm test`。首次安装需要联网，工程使用本机临时 PostgreSQL 17。可在 `#/labs/db-3` 先模拟事务回滚。
+- 两阶段的验收结果分开保存。阶段 01 导入 result.json，阶段 02 导入 tickets-result.json。导入不会自动勾选实战任务。
+- 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成 `mail-workshop.zip` 和 `tickets-workshop.zip`。运行 `node --test` 验证打包内容、阶段 01 的初始失败与参考实现，以及两阶段报告兼容性。运行 `npm ci --prefix workshop/tickets` 后执行 `node workshop/tickets/verify.mjs` 检查阶段 02 的 PostgreSQL 行为、退出码和报告。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
 
 ## 本地运行
 
@@ -22,6 +24,6 @@
 
 1. 在 Vercel 导入本 GitHub 仓库。框架预设选择 Vite，构建命令为 `npm run build`，输出目录为 `dist`，Node.js 版本选择 24。
 2. 推送到 `main` 后，Vercel 自动构建并发布生产环境；每个拉取请求会得到独立的预览地址，网址见 Vercel 控制台或拉取请求中的 Vercel 评论。
-3. `.github/workflows/ci.yml` 在拉取请求和推送到 `main` 时运行 `npm run lint`、`node --test` 与 `npm run build`。建议在仓库分支保护中把它设为必需检查。
+3. `.github/workflows/ci.yml` 在拉取请求和推送到 `main` 时运行代码检查、站点测试、工单实战验收和生产构建。建议在仓库分支保护中把它设为必需检查。
 
 使用相对资源路径和哈希路由，不需要服务器重写规则或环境变量。进度、笔记和偏好仅写入当前浏览器的本地存储；清除站点数据会丢失记录。切换设备、浏览器或站点地址前，点击头像导出备份，在新站点导入。不要记录凭据或机密信息。

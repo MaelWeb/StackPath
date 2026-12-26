@@ -100,3 +100,58 @@ test('同一封来信能区分旧政策、漏召回、版本错误和回答编�
   assert.match(retrieve('2025-06-01', 2, true, false).answer, /14 天.*R2/)
   assert.match(retrieve('2025-06-01', 2, true, true).feedback, /生成问题/)
 })
+
+test('阶段 02 包含导入器、PostgreSQL 工程与锁文件，不含数据库或个人报告', () => {
+  const files = unzipSync(workshopZip('tickets-workshop.zip'))
+  assert.deepEqual(Object.keys(files).sort(), [
+    'inbox.json',
+    'reference.mjs',
+    'tickets/README.md',
+    'tickets/check.mjs',
+    'tickets/database.mjs',
+    'tickets/demo.mjs',
+    'tickets/package-lock.json',
+    'tickets/package.json',
+    'tickets/solution.mjs',
+    'tickets/starter.mjs',
+  ])
+  const readJson = (key) => JSON.parse(new TextDecoder().decode(files[key]))
+  assert.equal(readJson('inbox.json').length, 6)
+  assert.deepEqual(
+    readJson('tickets/package-lock.json').packages[''].dependencies,
+    readJson('tickets/package.json').dependencies,
+  )
+})
+
+test('阶段 01 与 02 的自测独立保存，拒绝跨阶段导入和不完整报告', () => {
+  const receipt = { version: 'mail-import-v1', passed: [true, false, false] }
+  const ticketReceipt = { version: 'tickets-v1', passed: [false, true, true] }
+  const backup = {
+    receipt,
+    ticketReceipt,
+    completed: [],
+    tasks: ['02-0'],
+    last: '',
+    days: [],
+    saved: [],
+    notes: {},
+    mistakes: [],
+    dark: false,
+    large: false,
+  }
+  const restored = parseBackup(JSON.stringify(backup))
+  assert.deepEqual(restored.receipt, receipt)
+  assert.deepEqual(restored.ticketReceipt, ticketReceipt)
+  assert.deepEqual(restored.tasks, backup.tasks)
+  assert.equal(validReceipt(receipt, '02'), false)
+  assert.equal(validReceipt(ticketReceipt, '01'), false)
+  assert.equal(validReceipt(ticketReceipt, '02'), true)
+  for (const bad of [
+    receipt,
+    null,
+    { ...ticketReceipt, passed: [true] },
+    { ...ticketReceipt, passed: [true, 0, true] },
+  ]) {
+    assert.throws(() => parseBackup(JSON.stringify({ ...backup, ticketReceipt: bad })))
+  }
+})
