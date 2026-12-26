@@ -8,11 +8,12 @@
 
 ## 实验与配套工程
 
-- `#/labs` 提供 9 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
+- `#/labs` 提供 10 个本地实验。试试在政策检索中将召回数从 1 调到 2，然后模拟模型编造期限，比较检索与生成错误。预测和复盘会随进度备份。
 - `#/project` 提供阶段 01 的 ZIP 和自测结果导入。使用 Node.js 24.2+，详见[邮件导入与代码评审练习](workshop/README.md)。阶段 01 无需安装依赖。
 - `#/project/02/kit` 提供[阶段 02 工单工程](workshop/tickets/README.md)。下载并完整解压后，在 tickets 目录运行 `npm ci`、`npm start`、`npm test`。首次安装需要联网，工程使用本机临时 PostgreSQL 17。可在 `#/labs/db-3` 先模拟事务回滚。
-- 两阶段的验收结果分开保存。阶段 01 导入 result.json，阶段 02 导入 tickets-result.json。导入不会自动勾选实战任务。
-- 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成 `mail-workshop.zip` 和 `tickets-workshop.zip`。运行 `node --test` 验证打包内容、阶段 01 的初始失败与参考实现，以及两阶段报告兼容性。运行 `npm ci --prefix workshop/tickets` 后执行 `node workshop/tickets/verify.mjs` 检查阶段 02 的 PostgreSQL 行为、退出码和报告。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
+- `#/project/03/kit` 提供[阶段 03 流式草稿工程](workshop/drafts/README.md)。在解压根目录运行 `node drafts/server.mjs` 演示，另开终端执行 `node drafts/check.mjs`。可在 `#/labs/llm-5` 验证手动接管。
+- 每阶段的验收结果分开保存。阶段 01 导入 result.json，阶段 02 导入 tickets-result.json，阶段 03 导入 drafts-result.json。导入不会自动勾选实战任务。
+- 开发服务器和生产构建都通过 [workshop/build.ts](workshop/build.ts) 按文件清单生成各阶段 ZIP。运行 `node --test` 验证打包内容、无依赖工程的初始失败与参考实现，以及报告兼容性。运行 `npm ci --prefix workshop/tickets` 后执行 `node workshop/tickets/verify.mjs` 检查阶段 02 的 PostgreSQL 行为、退出码和报告。开发时请在解压目录练习，保留仓库内初始代码的预期失败行为。
 
 ## 本地运行
 

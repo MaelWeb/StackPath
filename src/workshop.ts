@@ -15,6 +15,22 @@ export const kits = {
     file: 'tickets-workshop.zip',
     result: 'tickets-result.json',
   },
+  '03': {
+    title: '回复草稿',
+    version: 'drafts-v1',
+    field: 'draftReceipt',
+    file: 'drafts-workshop.zip',
+    result: 'drafts-result.json',
+    checks: ['结构化追问', '流式状态', '迟到保护'],
+    heading: '草稿生成到一半，你修改了正文',
+    description:
+      '切换两张工单，模拟超时或服务不可用。用本机 SSE 流观察消息顺序，确保旧请求无法覆盖人工回复。',
+    demo: 'node drafts/server.mjs',
+    check: 'node drafts/check.mjs',
+    source: 'drafts/starter.mjs',
+    lab: 'llm-5',
+    experiment: '流式草稿与取消',
+  },
 } as const
 
 export type KitStage = keyof typeof kits
@@ -30,4 +46,17 @@ export function validReceipt(value: unknown, stage: KitStage = '01'): value is R
     r.passed.every((flag) => typeof flag === 'boolean') &&
     Object.keys(r).length === 2
   )
+}
+
+export type Reports = Partial<Record<(typeof kits)[KitStage]['field'], Receipt>>
+export function parseReports(data: Reports) {
+  const reports: Reports = {}
+  for (const stage of kitStages) {
+    const { field } = kits[stage]
+    const report = data[field]
+    if (report === undefined) continue
+    if (!validReceipt(report, stage)) throw new Error('备份格式不正确')
+    reports[field] = report
+  }
+  return reports
 }

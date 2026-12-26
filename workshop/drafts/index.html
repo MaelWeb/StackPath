@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>工单助手 · 流式草稿</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 6vh auto;
+      padding: 0 18px;
+      background: #f4f8f7;
+      color: #163b33;
+      font: 16px/1.7 system-ui;
+    }
+    button,
+    select {
+      padding: 10px;
+      background: #007958;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    section,
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      font: inherit;
+      border: 1px solid #d0e1da;
+      border-radius: 12px;
+      background: white;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    output {
+      display: block;
+      color: #007958;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+  </style>
+  <h1>回复草稿</h1>
+  <label
+    >工单
+    <select id="ticket"></select
+  ></label>
+  <label
+    >服务
+    <select id="mode">
+      <option value="normal">正常</option>
+      <option value="timeout">超时</option>
+      <option value="error">不可用</option>
+    </select></label
+  >
+  <details>
+    <summary>模拟模型输出</summary>
+    <pre></pre>
+  </details>
+  <section>
+    <output></output>
+    <p id="preview"></p>
+    <button id="run">生成建议</button> <button id="stop">停止</button>
+    <button id="accept">采用建议并替换正文</button>
+  </section>
+  <label>人工正文<textarea rows="5"></textarea></label>
+  <p>仅使用本地模拟数据。正文按工单分别保存在当前页面，刷新清空，不会发信。</p>
+  <script type="module">
+    import { reduce, propose } from './model.mjs'
+    const $ = (selector) => document.querySelector(selector)
+    const tickets = await (await fetch('/tickets')).json()
+    const states = new Map()
+    for (const t of tickets) {
+      $('#ticket').add(new Option(t.id + ' · ' + t.subject, t.id))
+      states.set(t.id, { ticket: t.id, status: '待处理', request: 0, text: '', preview: '' })
+    }
+    const current = () => states.get($('#ticket').value)
+    let stream
+    function render() {
+      const s = current()
+      $('output').textContent = s.status + ' · 请求 ' + s.request
+      $('#preview').textContent = s.preview || '生成的候选内容会显示在这里'
+      if ($('textarea').value !== s.text) $('textarea').value = s.text
+      $('#accept').disabled = s.status !== '已完成'
+      $('#stop').disabled = s.status !== '生成中'
+      $('pre').textContent = JSON.stringify(
+        propose(tickets.find((t) => t.id === s.ticket)),
+        null,
+        2,
+      )
+    }
+    function update(event) {
+      states.set(event.ticket, reduce(states.get(event.ticket), event))
+      render()
+    }
+    function stop() {
+      if (stream) stream('cancel')
+    }
+    $('#ticket').onchange = () => {
+      stop()
+      render()
+    }
+    $('textarea').oninput = (e) => {
+      const text = e.target.value
+      update({ ...current(), type: 'edit', text })
+      stop()
+    }
+    $('#stop').onclick = stop
+    $('#accept').onclick = () => update({ ...current(), type: 'accept' })
+    $('#run').onclick = () => {
+      stop()
+      const ticket = current().ticket
+      const request = current().request + 1
+      update({ ticket, request, type: 'start' })
+      const source = new EventSource('/stream?id=' + ticket + '&mode=' + $('#mode').value)
+      const timer = setTimeout(() => finish('timeout'), 5000)
+      function finish(type) {
+        clearTimeout(timer)
+        source.close()
+        if (stream === finish) stream = null
+        update({ ticket, request, type })
+      }
+      stream = finish
+      source.onerror = () => finish('error')
+      source.onmessage = (e) => {
+        const event = JSON.parse(e.data)
+        if (event.type === 'finish') finish('finish')
+        else update({ ...event, ticket, request })
+      }
+    }
+    render()
+  </script>
+</html>

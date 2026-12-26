@@ -17,12 +17,18 @@ import { dayKey, toggleItem, useStudy } from './study'
 import { BookmarkButton } from './Home'
 import { Quiz } from './Reader'
 
-export function Project({ stageId, step }: { stageId: string; step: number }) {
+export function Project({ stageId, step }: { stageId: string; step: string }) {
   const focused = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (step === 'kit') {
+      const kit = document.querySelector<HTMLElement>('main .kit')
+      kit?.focus({ preventScroll: true })
+      kit?.scrollIntoView({ block: 'start' })
+      return
+    }
     focused.current?.focus({ preventScroll: true })
     focused.current?.scrollIntoView({ block: 'center' })
-  }, [])
+  }, [step])
   const { data, setData } = useStudy()
   const [active] = useState(
     () =>
@@ -66,7 +72,7 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
           </p>
         </div>
       </details>
-      <Workshop stage={active === 1 ? '02' : '01'} />
+      <Workshop stage={kitStages[active] ?? '01'} />
       <h2>项目里程碑</h2>
       {stages.map((stage) => (
         <details key={stage.number} className="panel milestone" open={stage.index === active}>
@@ -94,7 +100,7 @@ export function Project({ stageId, step }: { stageId: string; step: number }) {
               const id = `${stage.number}-${i}`
               const kit = kitStages.find((key) => key === stage.number)
               const report = kit && data[kits[kit].field]
-              const selected = stage.number === stageId && i + 1 === step
+              const selected = stage.number === stageId && String(i + 1) === step
               return (
                 <div
                   key={id}

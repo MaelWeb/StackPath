@@ -2,7 +2,16 @@ import { readFileSync } from 'node:fs'
 import { zipSync } from 'fflate'
 import type { Plugin } from 'vite'
 
+function exercise(folder: string, ...extras: string[]) {
+  return [
+    'harness.mjs',
+    ...['README.md', 'starter.mjs', 'solution.mjs', 'check.mjs', ...extras].map(
+      (name) => folder + '/' + name,
+    ),
+  ]
+}
 const archives = {
+  'drafts-workshop.zip': ['inbox.json', ...exercise('drafts', 'server.mjs', 'index.html')],
   'mail-workshop.zip': [
     'README.md',
     'index.html',

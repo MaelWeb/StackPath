@@ -11,6 +11,7 @@ const experiments = [
   ['node-1', '事件循环', '把每批邮件数减半，首次响应时间和总计算量各会怎样变化？'],
   ['db-3', '并发认领与回滚', '小陈先更新了工单，但日志写入失败。小林还能认领吗？'],
   ['db-4', '重复投递', '同一封邮件重发两次，哪种方式会多出两条记录？'],
+  ['llm-5', '流式草稿与取消', '在生成中途手改正文，再收到旧请求的片段，应该如何处理？'],
   ['llm-1', 'Token 预算', '增大输出预留后，哪一轮历史消息会最先被挤掉？'],
   ['rag-3', '向量相似度', '只改变文档向量长度，余弦相似度会变吗？'],
   ['agent-1', 'Agent 执行预算', '如果最多只能执行两轮，系统能安全生成草稿吗？'],
@@ -183,7 +184,7 @@ export function LabPage({ id }: { id: string }) {
         <aside className="panel experiment-list" aria-label="实验目录">
           {experiments.map(([key, name], i) => (
             <a key={key} aria-current={active === key ? 'page' : undefined} href={`#/labs/${key}`}>
-              <span>0{i + 1}</span>
+              <span>{String(i + 1).padStart(2, '0')}</span>
               {name}
             </a>
           ))}

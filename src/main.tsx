@@ -4,12 +4,14 @@ import { Header } from './Header'
 import { AssessmentPage } from './Assessment'
 import { Home } from './Home'
 import { Reader } from './Reader'
-import { Notes, Project, Review } from './Workspace'
 import { StudyContext, useProgress } from './study'
 import { findLesson } from './content/course'
 import './index.css'
 import './site.css'
 
+const Notes = lazy(() => import('./Workspace').then(({ Notes }) => ({ default: Notes })))
+const Project = lazy(() => import('./Workspace').then(({ Project }) => ({ default: Project })))
+const Review = lazy(() => import('./Workspace').then(({ Review }) => ({ default: Review })))
 const LabPage = lazy(() => import('./LabPage').then(({ LabPage }) => ({ default: LabPage })))
 
 export function App() {
@@ -25,11 +27,6 @@ export function App() {
           ? '能力诊断'
           : (lesson?.title ?? 'AI 全栈工程师成长路线')
     document.title = `${title} · 栈途 StackPath`
-    if (page === 'project' && step === 'kit') {
-      const kit = document.querySelector<HTMLElement>('main .kit')
-      kit?.focus({ preventScroll: true })
-      kit?.scrollIntoView({ block: 'start' })
-    }
     if (lesson && step === 'lab') {
       const lab = document.querySelector<HTMLElement>('main .lab')
       lab?.focus({ preventScroll: true })
@@ -49,23 +46,23 @@ export function App() {
     <StudyContext.Provider value={state}>
       <Header page={page} />
       <main className="wrap" tabIndex={-1}>
-        {lesson ? (
-          <Reader lesson={lesson} key={id} />
-        ) : page === 'labs' ? (
-          <Suspense fallback={<p role="status">正在加载实验室…</p>}>
+        <Suspense fallback={<p role="status">正在加载…</p>}>
+          {lesson ? (
+            <Reader lesson={lesson} key={id} />
+          ) : page === 'labs' ? (
             <LabPage id={id} />
-          </Suspense>
-        ) : page === 'assessment' ? (
-          <AssessmentPage retake={id === 'new'} />
-        ) : page === 'notes' ? (
-          <Notes saved={id === 'saved'} />
-        ) : page === 'review' ? (
-          <Review />
-        ) : page === 'project' ? (
-          <Project key={hash} stageId={id} step={Number(step)} />
-        ) : (
-          <Home />
-        )}
+          ) : page === 'assessment' ? (
+            <AssessmentPage retake={id === 'new'} />
+          ) : page === 'notes' ? (
+            <Notes saved={id === 'saved'} />
+          ) : page === 'review' ? (
+            <Review />
+          ) : page === 'project' ? (
+            <Project key={hash} stageId={id} step={step} />
+          ) : (
+            <Home />
+          )}
+        </Suspense>
       </main>
     </StudyContext.Provider>
   )

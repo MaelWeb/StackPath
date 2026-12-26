@@ -7,6 +7,7 @@ export const scenarios = [
   {
     area: '前端工程',
     lesson: 'llm-5',
+    lab: '流式草稿与取消',
     question: '从工单 A 切到 B 后，A 的草稿才返回。如何避免覆盖 B 的编辑？',
     options: ['切换时清空输入框', '写入前核对工单、请求和编辑版本', '把切换按钮防抖 300 毫秒'],
     correct: 1,

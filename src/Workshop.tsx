@@ -44,7 +44,27 @@ export function Workshop({ stage }: { stage: KitStage }) {
           ))}
         </div>
       </div>
-      {stage === '01' ? (
+      {'demo' in kit ? (
+        <>
+          <h3>{kit.heading}</h3>
+          <p>{kit.description}</p>
+          <p>
+            解压后在根目录用 Node.js 24.2+ 运行，无需安装依赖。先运行初始版本，再按 README 修改{' '}
+            <code>{kit.source}</code>。
+          </p>
+          <ol className="kit-commands">
+            <li>
+              <code>{kit.demo}</code>运行演示
+            </li>
+            <li>
+              <code>{kit.check}</code>生成 {kit.result}
+            </li>
+          </ol>
+          <p>
+            初始三项都应失败。命令末尾加 <code>--reference</code> 可对照参考实现。
+          </p>
+        </>
+      ) : stage === '01' ? (
         <>
           <h3>运行你的第一批邮件</h3>
           <p>
@@ -113,10 +133,15 @@ export function Workshop({ stage }: { stage: KitStage }) {
       <small>
         {stage === '01'
           ? '本地自测仅检查处理逻辑，界面、接口与退出日志需自行验证。'
-          : '报告只含版本与三项自测结果，关库重启用于验证数据恢复。'}
+          : '报告只含版本与三项自测结果。'}
         导入不会自动勾选实战任务。
       </small>
-      {stage === '02' ? (
+      {'demo' in kit ? (
+        <a className="deep-link" href={`#/labs/${kit.lab}`}>
+          配套实验 · {kit.experiment}
+          <ArrowRight size={15} />
+        </a>
+      ) : stage === '02' ? (
         <a className="deep-link" href="#/labs/db-3">
           配套实验 · 并发认领与回滚 <ArrowRight size={15} />
         </a>

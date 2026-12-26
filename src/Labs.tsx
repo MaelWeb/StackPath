@@ -1,3 +1,4 @@
+import { DraftLab } from './DraftLab'
 import { useState } from 'react'
 import { FlaskConical } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -281,6 +282,7 @@ const labs: Record<string, typeof EventLoop> = {
   'db-3': Claim,
   'db-4': Delivery,
   'llm-1': Tokens,
+  'llm-5': DraftLab,
   'rag-3': Vectors,
   'agent-1': Loop,
   'ship-1': Evaluation,
